@@ -1,0 +1,211 @@
+{
+	"geode": "5.0.0",
+	"gd": {
+		"win": "2.209"
+	},
+	"id": "yourname.optimize",
+	"name": "Optimize",
+	"version": "v1.0.0",
+	"developer": "YourName",
+	"description": "Opciones de optimizacion: potato mode, render scale, low detail, sin particulas/glow/shaders y mas.",
+	"settings": {
+		"potato-mode": {
+			"type": "bool",
+			"name": "Potato Mode",
+			"description": "Activa a la vez Low Detail, No Particles, No Glow, No Shaders y Skip Visual Triggers.",
+			"default": false
+		},
+
+		"render-title": { "type": "title", "name": "Render Scale" },
+		"render-scale": {
+			"type": "float",
+			"name": "Render Scale",
+			"description": "Resolucion interna del nivel (1.0 = nativa). Valores bajos dan mas FPS en GPUs debiles. Los shaders se desactivan solos si es menor que 1.0.",
+			"default": 1.0,
+			"min": 0.25,
+			"max": 1.0,
+			"control": { "slider": true, "slider-step": 0.05, "input": true }
+		},
+
+		"low-detail-title": { "type": "title", "name": "Low Detail" },
+		"low-detail": {
+			"type": "bool",
+			"name": "Low Detail",
+			"description": "Fuerza el Low Detail Mode del nivel (si el nivel lo tiene).",
+			"default": false
+		},
+		"hide-high-detail": {
+			"type": "bool",
+			"name": "Ocultar objetos High Detail",
+			"description": "No carga los objetos marcados como High Detail aunque el nivel no tenga LDM.",
+			"default": true
+		},
+
+		"auto-low-title": { "type": "title", "name": "Auto Low Detail" },
+		"auto-low-detail": {
+			"type": "bool",
+			"name": "Auto Low Detail",
+			"description": "Si los FPS bajan del umbral durante un nivel, desactiva particulas, shaders y triggers visuales y baja la Render Scale hasta que salgas del nivel.",
+			"default": false
+		},
+		"auto-low-fps": {
+			"type": "int",
+			"name": "Umbral de FPS",
+			"default": 45,
+			"min": 10,
+			"max": 240,
+			"control": { "slider": true, "input": true }
+		},
+		"auto-low-render-scale": {
+			"type": "float",
+			"name": "Render Scale en Auto Low",
+			"default": 0.75,
+			"min": 0.25,
+			"max": 1.0,
+			"control": { "slider": true, "slider-step": 0.05, "input": true }
+		},
+
+		"effects-title": { "type": "title", "name": "Efectos" },
+		"no-particles": {
+			"type": "bool",
+			"name": "No Particles",
+			"description": "No actualiza ni dibuja ningun sistema de particulas.",
+			"default": false
+		},
+		"no-glow": {
+			"type": "bool",
+			"name": "No Glow",
+			"description": "Quita el glow de los objetos (se aplica al entrar al nivel).",
+			"default": false
+		},
+		"no-shaders": {
+			"type": "bool",
+			"name": "No Shaders",
+			"description": "Desactiva el ShaderLayer (shockwave, blur, glitch, etc.).",
+			"default": false
+		},
+		"skip-visual-triggers": {
+			"type": "bool",
+			"name": "Skip Visual Triggers",
+			"description": "Ignora triggers de pulse, shake, shaders y BG effects.",
+			"default": false
+		},
+
+		"particle-title": { "type": "title", "name": "Particle Rate" },
+		"particle-rate": {
+			"type": "int",
+			"name": "Particle Rate (%)",
+			"description": "Porcentaje de particulas que se generan. Se aplica a particulas nuevas.",
+			"default": 100,
+			"min": 5,
+			"max": 100,
+			"control": { "slider": true, "input": true }
+		},
+
+		"system-title": { "type": "title", "name": "Sistema" },
+		"fast-save": {
+			"type": "bool",
+			"name": "Fast Save",
+			"description": "No guarda el juego al minimizar/perder el foco (evita el tiron). Sigue guardando al cerrar.",
+			"default": false
+		},
+		"lag-spike-guard": {
+			"type": "bool",
+			"name": "Lag Spike Guard",
+			"description": "Limita el delta time maximo de un frame para que un tiron no te teletransporte.",
+			"default": false
+		},
+		"lag-spike-max-ms": {
+			"type": "int",
+			"name": "Delta maximo (ms)",
+			"description": "Valores bajos pueden desincronizar la musica tras un tiron fuerte.",
+			"default": 50,
+			"min": 10,
+			"max": 250,
+			"control": { "slider": true, "input": true }
+		},
+		"unfocused-fps-enabled": {
+			"type": "bool",
+			"name": "Unfocused FPS",
+			"description": "Limita los FPS cuando la ventana no esta en primer plano.",
+			"default": false
+		},
+		"unfocused-fps": {
+			"type": "int",
+			"name": "FPS sin foco",
+			"default": 15,
+			"min": 1,
+			"max": 240,
+			"control": { "slider": true, "input": true }
+		},
+		"smooth-frame-pacing": {
+			"type": "bool",
+			"name": "Smooth Frame Pacing",
+			"description": "Timer de Windows a 1 ms y sin power throttling para un limitador de FPS mas estable.",
+			"default": false
+		},
+		"fast-level-load": {
+			"type": "bool",
+			"name": "Fast Level Load",
+			"description": "Acorta las transiciones de fundido entre escenas.",
+			"default": false
+		},
+		"fast-startup": {
+			"type": "bool",
+			"name": "Fast Startup",
+			"description": "Quita el limite de FPS durante la pantalla de carga inicial.",
+			"default": false
+		},
+		"large-audio-buffer": {
+			"type": "bool",
+			"name": "Large Audio Buffer",
+			"description": "Buffer DSP de FMOD mas grande: menos cortes de audio, algo mas de latencia.",
+			"default": false,
+			"requires-restart": true
+		},
+		"thread-priority": {
+			"type": "string",
+			"name": "Thread Priority",
+			"description": "Prioridad del proceso y del hilo principal.",
+			"default": "Normal",
+			"one-of": ["Normal", "Above Normal", "High"]
+		},
+		"discrete-gpu": {
+			"type": "bool",
+			"name": "Discrete GPU",
+			"description": "Marca Geometry Dash como 'Alto rendimiento' en la configuracion grafica de Windows (laptops con 2 GPUs).",
+			"default": false,
+			"requires-restart": true
+		},
+
+		"frametimes-title": { "type": "title", "name": "Frame Times" },
+		"frame-times": {
+			"type": "bool",
+			"name": "Frame Times",
+			"description": "Muestra FPS, ms por frame y una grafica de frame times.",
+			"default": false
+		},
+		"frame-times-graph": {
+			"type": "bool",
+			"name": "Mostrar grafica",
+			"default": true
+		},
+		"frame-times-position": {
+			"type": "string",
+			"name": "Posicion",
+			"default": "Top Left",
+			"one-of": ["Top Left", "Top Right", "Bottom Left", "Bottom Right"]
+		},
+
+		"pause-title": { "type": "title", "name": "Low FPS Pause" },
+		"low-fps-pause": {
+			"type": "int",
+			"name": "Low FPS Pause",
+			"description": "Pausa el nivel si los FPS caen por debajo de este valor (0 = desactivado).",
+			"default": 20,
+			"min": 0,
+			"max": 240,
+			"control": { "input": true, "slider": false }
+		}
+	}
+}
